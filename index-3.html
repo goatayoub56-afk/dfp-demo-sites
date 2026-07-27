@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DFP | نماذج المواقع</title>
+<meta name="description" content="DFP — Discipline. Focus. Pressure. نماذج مواقع مصممة لعرض الأعمال">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0C0E;
+    --panel:#161819;
+    --panel-line: rgba(201,162,39,0.18);
+    --gold:#C9A227;
+    --gold-bright:#E4C55B;
+    --white:#EDEDED;
+    --grey:#8A8D91;
+    --live:#4CD37A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.7;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* Header */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px 6%;
+    border-bottom:1px solid var(--panel-line);
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:1.1rem;
+    letter-spacing:3px;
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo::before{
+    content:'';
+    width:9px; height:9px;
+    background:var(--gold);
+  }
+  .tagline{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:2px;
+    color:var(--grey);
+    text-transform:uppercase;
+  }
+
+  /* Hero */
+  .hero{
+    padding:90px 6% 60px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .hero .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--gold);
+    font-size:0.78rem;
+    letter-spacing:3px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:24px;
+  }
+  .status-dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--live);
+    box-shadow:0 0 0 0 rgba(76,211,122,0.5);
+    animation:blink 2s ease-in-out infinite;
+  }
+  @keyframes blink{
+    0%,100%{ box-shadow:0 0 0 0 rgba(76,211,122,0.45); }
+    50%{ box-shadow:0 0 0 6px rgba(76,211,122,0); }
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.5vw, 4rem);
+    font-weight:800;
+    line-height:1.25;
+    max-width:780px;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p{
+    color:var(--grey);
+    max-width:560px;
+    margin-top:22px;
+    font-size:1.05rem;
+  }
+
+  /* Section label */
+  .section-label{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:34px;
+  }
+  .section-label .mono{
+    font-size:0.75rem;
+    letter-spacing:2px;
+    color:var(--grey);
+    white-space:nowrap;
+  }
+  .section-label .line{
+    height:1px;
+    background:var(--panel-line);
+    flex:1;
+  }
+
+  /* Grid */
+  .grid{
+    max-width:1100px;
+    margin:0 auto 100px;
+    padding:0 6%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:1px;
+    background:var(--panel-line);
+    border:1px solid var(--panel-line);
+  }
+  .card{
+    background:var(--panel);
+    padding:34px 30px;
+    display:flex;
+    flex-direction:column;
+    min-height:280px;
+    position:relative;
+    transition:background 0.3s ease;
+  }
+  .card:hover{background:#1c1f21;}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:auto;
+  }
+  .card-index{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--grey);
+    letter-spacing:1px;
+  }
+  .badge{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:1.5px;
+    padding:5px 10px;
+    border:1px solid var(--panel-line);
+  }
+  .badge.live{color:var(--live);}
+  .badge.soon{color:var(--grey);}
+  .card h3{
+    font-size:1.5rem;
+    font-weight:700;
+    margin-top:22px;
+  }
+  .card .cat{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--gold);
+    letter-spacing:1.5px;
+    margin-top:8px;
+    text-transform:uppercase;
+  }
+  .card p{
+    color:var(--grey);
+    font-size:0.9rem;
+    margin-top:14px;
+  }
+  .card-cta{
+    margin-top:26px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.9rem;
+    font-weight:600;
+    color:var(--white);
+    padding-bottom:2px;
+    border-bottom:1px solid var(--gold);
+    width:fit-content;
+    transition:gap 0.3s ease, color 0.3s ease;
+  }
+  .card:hover .card-cta{gap:14px; color:var(--gold);}
+  .card-cta .arrow{transition:transform 0.3s ease;}
+  .card:hover .card-cta .arrow{transform:translateX(-4px);}
+
+  .card.placeholder{
+    border:1px dashed var(--panel-line);
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--grey);
+  }
+  .card.placeholder .plus{
+    font-size:1.8rem;
+    color:var(--panel-line);
+    margin-bottom:10px;
+  }
+  .card.placeholder p{margin-top:6px; font-size:0.85rem;}
+
+  /* Footer */
+  footer{
+    padding:50px 6% 40px;
+    border-top:1px solid var(--panel-line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  footer .mono{
+    font-size:0.75rem;
+    color:var(--grey);
+    letter-spacing:1px;
+  }
+  .footer-links{
+    display:flex;
+    gap:24px;
+  }
+  .footer-links a{
+    font-size:0.85rem;
+    color:var(--grey);
+    transition:color 0.3s;
+  }
+  .footer-links a:hover{color:var(--gold);}
+
+  @media(max-width:600px){
+    header{padding:22px 6%;}
+    .hero{padding:60px 6% 40px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DFP</div>
+  <div class="tagline">Discipline · Focus · Pressure</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow"><span class="status-dot"></span> النظام يعمل — كل النماذج جاهزة للعرض</div>
+  <h1>نماذج مواقع مصممة بدقة،<br>جاهزة <span>لعرضها على عملائك</span></h1>
+  <p>هذي واجهة مركزية تجمع كل نماذج المواقع المصممة تحت علامة DFP. كل نموذج مبني بعناية وجاهز يُرسل مباشرة لأي عميل محتمل.</p>
+</section>
+
+<div class="section-label">
+  <span class="mono">// المشاريع</span>
+  <div class="line"></div>
+</div>
+
+<div class="grid">
+
+  <!-- PROJECT CARD — انسخ هذا الكارد لأي مشروع جديد تضيفه -->
+  <a class="card" href="./restrunant-demo/">
+    <div class="card-top">
+      <span class="card-index mono">01</span>
+      <span class="badge live"><span class="status-dot" style="width:5px;height:5px;"></span> LIVE</span>
+    </div>
+    <h3>بيت الجمر</h3>
+    <span class="cat">مطعم — مشاوي فاخرة</span>
+    <p>هوية بصرية مبنية على فكرة الجمر والدخان، مع أنيميشن خفيف وتصميم داكن فاخر.</p>
+    <span class="card-cta">عرض الموقع <span class="arrow">←</span></span>
+  </a>
+
+  <!-- كارد فارغ يذكرك تضيف مشروعك الجاي هنا -->
+  <div class="card placeholder">
+    <div class="plus">+</div>
+    <p class="mono">مشروعك القادم<br>يُضاف هنا</p>
+  </div>
+
+</div>
+
+<footer>
+  <span class="mono">© 2026 DFP — جميع النماذج للعرض فقط</span>
+  <div class="footer-links">
+    <a href="#">إنستغرام</a>
+    <a href="#">واتساب</a>
+  </div>
+</footer>
+
+</body>
+</html>
