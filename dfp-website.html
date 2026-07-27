@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.F.P — الانضباط. التركيز. الضغط.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a09;
+    --surface:#141311;
+    --surface-2:#1c1a17;
+    --gold:#c9a227;
+    --gold-bright:#e8c468;
+    --off-white:#f2ede2;
+    --muted:#948d7c;
+    --line: rgba(201,162,39,0.18);
+    --radius: 2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--off-white);
+    font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif;
+    font-weight:400;
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.wordmark,.stat-num{
+    font-family:'Tajawal',sans-serif;
+    font-weight:900;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--gold);color:#0a0a09;}
+
+  .container{
+    width:100%;
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(10,10,9,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .nav-logo{
+    font-size:22px;
+    font-weight:900;
+    color:var(--off-white);
+  }
+  .nav-logo span{color:var(--gold);}
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-size:15px;
+    font-weight:500;
+    color:#cfc9ba;
+  }
+  .nav-links a{position:relative;padding:4px 0;transition:color .25s;}
+  .nav-links a:hover{color:var(--gold-bright);}
+  .nav-links a::after{
+    content:"";
+    position:absolute;bottom:-2px;right:0;
+    width:0;height:1px;background:var(--gold);
+    transition:width .3s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--gold);
+    color:#0a0a09;
+    font-weight:700;
+    font-size:14px;
+    padding:10px 22px;
+    border-radius:var(--radius);
+    transition:background .25s, transform .2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold-bright); transform:translateY(-1px);}
+  .menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-btn span{width:24px;height:2px;background:var(--off-white);display:block;}
+  .mobile-panel{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 28px 100px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;
+    top:50%;left:50%;
+    width:900px;height:900px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(201,162,39,0.14) 0%, rgba(201,162,39,0) 60%);
+    pointer-events:none;
+  }
+  .gauge-ring{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .gauge-ring.r1{width:560px;height:560px;top:50%;left:50%;transform:translate(-50%,-50%);}
+  .gauge-ring.r2{width:760px;height:760px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.6;}
+  .gauge-tick{
+    position:absolute;
+    width:2px;height:10px;background:var(--gold);
+    opacity:.55;
+    top:50%;left:50%;
+    transform-origin:1px 280px;
+  }
+  .hero-content{position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Sans Arabic',sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--gold);
+    border:1px solid var(--line);
+    padding:6px 16px;
+    border-radius:20px;
+    margin-bottom:36px;
+    opacity:0;
+    animation:fadeUp .8s ease forwards;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .wordmark{
+    font-size:clamp(64px,14vw,150px);
+    line-height:0.95;
+    color:var(--off-white);
+    opacity:0;
+    animation:fadeUp .9s ease forwards .1s;
+  }
+  .wordmark .dot{color:var(--gold);}
+  .tagline{
+    margin-top:22px;
+    font-size:clamp(18px,3vw,26px);
+    font-weight:700;
+    color:var(--gold-bright);
+    letter-spacing:0.02em;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .28s;
+  }
+  .hero-sub{
+    max-width:560px;
+    margin:26px auto 0;
+    color:var(--muted);
+    font-size:16.5px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .42s;
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .56s;
+  }
+  .btn-primary, .btn-ghost{
+    padding:14px 30px;
+    font-weight:700;
+    font-size:15px;
+    border-radius:var(--radius);
+    transition:all .25s;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .btn-primary{background:var(--gold);color:#0a0a09;}
+  .btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--off-white);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 0;}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 64px;
+  }
+  .section-label{
+    color:var(--gold);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-title{
+    font-size:clamp(30px,4vw,42px);
+    color:var(--off-white);
+  }
+  .section-desc{
+    margin-top:16px;
+    color:var(--muted);
+    font-size:16px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+  }
+  .about-visual .mark{
+    font-size:96px;
+    font-weight:900;
+    color:rgba(242,237,226,0.06);
+  }
+  .about-visual .mark .dot{color:rgba(201,162,39,0.22);}
+  .about-stats{
+    position:absolute;
+    bottom:24px;right:24px;left:24px;
+    display:flex;
+    justify-content:space-between;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  .stat-num{font-size:26px;color:var(--gold-bright);}
+  .stat-label{font-size:12px;color:var(--muted);margin-top:4px;}
+  .about-text h3{
+    font-size:26px;
+    margin-bottom:18px;
+    color:var(--off-white);
+  }
+  .about-text p{color:#cfc9ba;font-size:15.5px;margin-bottom:16px;}
+  .about-text .highlight{color:var(--gold-bright);font-weight:700;}
+
+  /* ---------- PILLARS (signature element) ---------- */
+  .pillars{background:var(--surface);}
+  .pillar-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    border:1px solid var(--line);
+  }
+  .pillar{
+    padding:48px 32px;
+    border-left:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .pillar:last-child{border-left:none;}
+  .pillar-index{
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:0.1em;
+    margin-bottom:20px;
+    display:block;
+  }
+  .pillar h3{
+    font-size:24px;
+    margin-bottom:14px;
+    color:var(--off-white);
+  }
+  .pillar p{
+    color:var(--muted);
+    font-size:14.5px;
+    margin-bottom:28px;
+    min-height:70px;
+  }
+  .gauge-track{
+    width:100%;
+    height:6px;
+    background:rgba(242,237,226,0.08);
+    border-radius:4px;
+    overflow:hidden;
+    position:relative;
+  }
+  .gauge-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+    border-radius:4px;
+    transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .gauge-value{
+    margin-top:10px;
+    font-size:13px;
+    color:var(--gold-bright);
+    font-weight:700;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .service-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:38px 30px;
+    transition:border-color .25s, transform .25s;
+  }
+  .service-card:hover{border-color:var(--gold); transform:translateY(-6px);}
+  .service-icon{
+    width:46px;height:46px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold-bright);
+    font-size:20px;
+    margin-bottom:24px;
+  }
+  .service-card h3{font-size:20px;margin-bottom:12px;color:var(--off-white);}
+  .service-card p{color:var(--muted);font-size:14.5px;margin-bottom:20px;}
+  .service-link{
+    font-size:14px;
+    font-weight:700;
+    color:var(--gold);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  /* ---------- BLOG ---------- */
+  .blog{background:var(--surface);}
+  .blog-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .blog-card{
+    background:var(--black);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .25s, border-color .25s;
+  }
+  .blog-card:hover{transform:translateY(-6px); border-color:var(--gold);}
+  .blog-thumb{
+    height:170px;
+    background:
+      linear-gradient(135deg, rgba(201,162,39,0.16), rgba(20,19,17,0.4)),
+      repeating-linear-gradient(45deg, rgba(242,237,226,0.03) 0 2px, transparent 2px 14px);
+    display:flex;align-items:flex-end;
+    padding:16px;
+  }
+  .blog-tag{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    color:var(--gold-bright);
+    border:1px solid var(--gold);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .blog-body{padding:22px 22px 26px;}
+  .blog-meta{font-size:12.5px;color:var(--muted);margin-bottom:10px;}
+  .blog-body h3{font-size:17.5px;color:var(--off-white);margin-bottom:10px;line-height:1.5;}
+  .blog-body p{font-size:13.5px;color:var(--muted);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+  }
+  .contact-info h3{font-size:26px;margin-bottom:18px;color:var(--off-white);}
+  .contact-info p{color:var(--muted);font-size:15px;margin-bottom:30px;}
+  .contact-item{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:18px;
+    font-size:14.5px;
+    color:#cfc9ba;
+  }
+  .contact-item .ic{
+    width:38px;height:38px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--off-white);
+    padding:13px 16px;
+    font-family:inherit;
+    font-size:14.5px;
+    border-radius:var(--radius);
+    transition:border-color .25s;
+    resize:none;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--gold);}
+  .field textarea{min-height:120px;}
+  .submit-btn{
+    background:var(--gold);
+    color:#0a0a09;
+    font-weight:700;
+    font-size:15px;
+    padding:14px 34px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:background .25s, transform .2s;
+  }
+  .submit-btn:hover{background:var(--gold-bright); transform:translateY(-2px);}
+  .form-note{font-size:12.5px;color:var(--muted);margin-top:14px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:50px 0 30px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:30px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .footer-logo{font-size:24px;font-weight:900;}
+  .footer-logo span{color:var(--gold);}
+  .footer-tag{color:var(--muted);font-size:14px;margin-top:8px;}
+  .footer-cols{display:flex;gap:60px;flex-wrap:wrap;}
+  .footer-col h4{font-size:13px;color:var(--gold);letter-spacing:0.08em;margin-bottom:16px;}
+  .footer-col a{display:block;font-size:14px;color:#cfc9ba;margin-bottom:10px;transition:color .2s;}
+  .footer-col a:hover{color:var(--gold-bright);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:14px;
+    font-size:13px;color:var(--muted);
+  }
+  .social-row{display:flex;gap:14px;}
+  .social-row a{
+    width:36px;height:36px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    transition:border-color .2s, color .2s;
+  }
+  .social-row a:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .pillar-grid, .services-grid, .blog-grid{grid-template-columns:1fr;}
+    .pillar{border-left:none; border-bottom:1px solid var(--line);}
+    .pillar:last-child{border-bottom:none;}
+    .nav-links{display:none;}
+    .menu-btn{display:flex;}
+    .mobile-panel.open{
+      display:flex;flex-direction:column;
+      position:fixed;top:64px;left:0;right:0;
+      background:var(--black);
+      border-bottom:1px solid var(--line);
+      padding:20px 28px 28px;
+      gap:18px;
+      z-index:99;
+    }
+    .mobile-panel a{font-size:15px;color:#cfc9ba;}
+    .mobile-panel .nav-cta{align-self:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">D<span>.</span>F<span>.</span>P</div>
+    <div class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#pillars">الركائز</a>
+      <a href="#services">الخدمات</a>
+      <a href="#blog">المدونة</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <a href="#contact" class="nav-cta">اشترك الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="افتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من نحن</a>
+    <a href="#pillars">الركائز</a>
+    <a href="#services">الخدمات</a>
+    <a href="#blog">المدونة</a>
+    <a href="#contact">تواصل</a>
+    <a href="#contact" class="nav-cta">اشترك الآن</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="gauge-ring r1"></div>
+  <div class="gauge-ring r2"></div>
+  <div class="hero-content">
+    <span class="eyebrow">نظام تشغيل عقلي — لا مجرد تحفيز</span>
+    <h1 class="wordmark">D<span class="dot">.</span>F<span class="dot">.</span>P</h1>
+    <div class="tagline">الانضباط. التركيز. الضغط.</div>
+    <p class="hero-sub">محتوى عملي بلا وجه وبلا صوت، يُبنى ليحوّل الضغط اليومي إلى وقود — لا إلى عبء. لمن يريد أن يتقدّم حتى حين لا تسير الظروف لصالحه.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">ابدأ رحلتك</a>
+      <a href="#about" class="btn-ghost">تعرّف على D.F.P</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <span class="section-label">من نحن</span>
+      <h3>نصنع جيلاً يعمل بكفاءة تحت الضغط</h3>
+      <p>D.F.P ليست صفحة تحفيزية عابرة، بل <span class="highlight">نظام عمل</span> مبني على ثلاث ركائز: الانضباط في التنفيذ، التركيز في الاتجاه، والقدرة على التحوّل تحت الضغط بدل الانهيار أمامه.</p>
+      <p>نصمّم محتوانا لفئة تتراوح أعمارها بين 18 و35 عاماً — طلاباً ورياضيين ومهنيين يواجهون ضغط الوقت وتشتت التركيز وفقدان الحافز، ونمنحهم أدوات عملية بدل الشعارات الفارغة.</p>
+      <p>رسالتنا: تمكين كل فرد من بناء عقلية صلبة قادرة على مواجهة التحديات، عبر محتوى تعليمي وتحفيزي وتطبيقي في آنٍ واحد.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="mark">D<span class="dot">.</span>F<span class="dot">.</span>P</div>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">03</div>
+          <div class="stat-label">ركائز أساسية</div>
+        </div>
+        <div>
+          <div class="stat-num">18-35</div>
+          <div class="stat-label">الفئة المستهدفة</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">محتوى عملي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="pillars">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">الركائز الثلاث</span>
+      <h2 class="section-title">مقياس الضغط الخاص بك</h2>
+      <p class="section-desc">كل ركيزة تُقاس، لا تُقال فقط. هذه هي القيمة التي يبنيها D.F.P في كل محتوى ينشره.</p>
+    </div>
+    <div class="pillar-grid reveal">
+      <div class="pillar">
+        <span class="pillar-index">D — الانضباط</span>
+        <h3>Discipline</h3>
+        <p>الالتزام اليومي بأصغر الأفعال هو ما يصنع أكبر الفروقات. لا تحفيز بلا تكرار.</p>
+        <div class="gauge-track"><div class="gauge-fill" data-value="88"></div></div>
+        <div class="gauge-value" data-target="88">0%</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-index">F — التركيز</span>
+        <h3>Focus</h3>
+        <p>توجيه الطاقة نحو هدف واحد واضح، وتجاهل كل ما يشتت المسار نحوه.</p>
+        <div class="gauge-track"><div class="gauge-fill" data-value="92"></div></div>
+        <div class="gauge-value" data-target="92">0%</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-index">P — الضغط</span>
+        <h3>Pressure</h3>
+        <p>الضغط ليس عدواً، بل الأداة التي تكشف قوتك الحقيقية حين تُحسن استخدامها.</p>
+        <div class="gauge-track"><div class="gauge-fill" data-value="95"></div></div>
+        <div class="gauge-value" data-target="95">0%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">الخدمات</span>
+      <h2 class="section-title">أدوات عملية لبناء عقليتك</h2>
+      <p class="section-desc">ثلاثة مسارات مصممة لتحويل المعرفة إلى سلوك يومي ثابت.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">◐</div>
+        <h3>دورات تدريبية</h3>
+        <p>برامج مصورة قصيرة تبني الانضباط والتركيز خطوة بخطوة، بلغة عملية بلا حشو.</p>
+        <a href="#contact" class="service-link">استكشف الدورات ←</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◒</div>
+        <h3>تدريب شخصي</h3>
+        <p>متابعة فردية لتحديد أهدافك وبناء خطة ضغط إيجابي تناسب ظروفك الخاصة.</p>
+        <a href="#contact" class="service-link">احجز جلسة ←</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◓</div>
+        <h3>كتب إلكترونية</h3>
+        <p>أدلة مركّزة قابلة للتطبيق فوراً، تشرح كيف تحوّل الضغط إلى ميزة تنافسية.</p>
+        <a href="#contact" class="service-link">تصفح الإصدارات ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">المدونة</span>
+      <h2 class="section-title">أحدث المقالات</h2>
+      <p class="section-desc">أفكار قصيرة وقابلة للتطبيق، تصدر أسبوعياً.</p>
+    </div>
+    <div class="blog-grid reveal">
+      <div class="blog-card">
+        <div class="blog-thumb"><span class="blog-tag">انضباط</span></div>
+        <div class="blog-body">
+          <div class="blog-meta">5 دقائق قراءة</div>
+          <h3>كيف تبني روتيناً لا ينهار عند أول عائق؟</h3>
+          <p>ثلاث قواعد بسيطة لجعل الانضباط عادة، لا قرار يومي متجدد.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb"><span class="blog-tag">تركيز</span></div>
+        <div class="blog-body">
+          <div class="blog-meta">4 دقائق قراءة</div>
+          <h3>لماذا يفشل التركيز رغم امتلاك الوقت الكافي؟</h3>
+          <p>الفرق بين الانشغال والإنتاجية الحقيقية، وكيف تحدده.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb"><span class="blog-tag">ضغط</span></div>
+        <div class="blog-body">
+          <div class="blog-meta">6 دقائق قراءة</div>
+          <h3>تحت الضغط: كيف يتصرف من يتفوقون؟</h3>
+          <p>دراسة سريعة لسلوك من يتحولون من التوتر إلى الأداء العالي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="section-label">تواصل معنا</span>
+      <h3>لنبدأ العمل على نسختك القادمة</h3>
+      <p>سواء كان لديك سؤال عن الدورات، أو ترغب بجلسة تدريب شخصي، فريق D.F.P يرد خلال 48 ساعة.</p>
+      <div class="contact-item">
+        <div class="ic">✉</div>
+        <span>example@d-f-p.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="ic">☎</div>
+        <span>+123-456-7890</span>
+      </div>
+      <div class="contact-item">
+        <div class="ic">▶</div>
+        <span>قناة D.F.P على يوتيوب</span>
+      </div>
+      <div class="contact-item">
+        <div class="ic">◎</div>
+        <span>your_instagram</span>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="return false;">
+      <div class="field">
+        <label>الاسم</label>
+        <input type="text" placeholder="اكتب اسمك الكامل">
+      </div>
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="field">
+        <label>رسالتك</label>
+        <textarea placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+      <button class="submit-btn" id="sendBtn">إرسال الرسالة</button>
+      <p class="form-note" id="formNote">سنرد عليك خلال 48 ساعة عمل.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">D<span>.</span>F<span>.</span>P</div>
+        <div class="footer-tag">ابنِ قوتك تحت الضغط</div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>الموقع</h4>
+          <a href="#home">الرئيسية</a>
+          <a href="#about">من نحن</a>
+          <a href="#blog">المدونة</a>
+        </div>
+        <div class="footer-col">
+          <h4>الخدمات</h4>
+          <a href="#services">دورات تدريبية</a>
+          <a href="#services">تدريب شخصي</a>
+          <a href="#services">كتب إلكترونية</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 D.F.P — جميع الحقوق محفوظة</span>
+      <div class="social-row">
+        <a href="#">▶</a>
+        <a href="#">◎</a>
+        <a href="#">✉</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobilePanel = document.getElementById('mobilePanel');
+  menuBtn.addEventListener('click', () => {
+    mobilePanel.classList.toggle('open');
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobilePanel.classList.remove('open'));
+  });
+
+  // Gauge decorative ticks
+  const ring = document.querySelector('.gauge-ring.r1');
+  if (ring) {
+    for (let i = 0; i < 40; i++) {
+      const tick = document.createElement('div');
+      tick.className = 'gauge-tick';
+      tick.style.transform = `translate(-50%,-50%) rotate(${i * 9}deg)`;
+      ring.appendChild(tick);
+    }
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Gauge fill animation
+  const gauges = document.querySelectorAll('.gauge-fill');
+  const gio = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const val = el.getAttribute('data-value');
+        el.style.width = val + '%';
+        gio.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  gauges.forEach(g => gio.observe(g));
+
+  // Counting numbers
+  const counters = document.querySelectorAll('.gauge-value');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        let current = 0;
+        const step = Math.max(1, Math.round(target / 40));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = current + '%';
+        }, 25);
+        cio.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(c => cio.observe(c));
+
+  // Contact form (demo only, no backend)
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    document.getElementById('formNote').textContent = 'تم استلام رسالتك — هذا نموذج تجريبي بلا ربط فعلي بالبريد بعد.';
+  });
+</script>
+
+</body>
+</html>
